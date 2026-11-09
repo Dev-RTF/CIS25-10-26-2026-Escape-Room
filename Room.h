@@ -1,4 +1,5 @@
 #pragma once
+#include "Item.h"
 // #include "Player.h"
 
 // class Player;
@@ -29,4 +30,7 @@ class Room {
         void draw();
         // char tileAt(int x, int y);
         bool canMove(int x, int y);
+        
+        void placeItem(Item* item, int x, int y);
+        Item takeItem(int x, int y);
 };

@@ -7,14 +7,17 @@
 
 class Inventory {
     private:
-        Item* items;
-        int numberOfItems;
+        Item** items; // C++ needs to know what the Items are before putting them into an array. Instead you want an array of pointers so you can defer telling what the items are like. Explanation at ~18:30 mark and 34:00 mark of video.
+
+        int count; // the number of items
         int arraySize;
     public:
         Inventory(); // allocate space for 2 items initially
         ~Inventory(); // deallocate the items array
 
-        bool addItem(Item item);
-        bool removeItem(string id);
-        bool hasItem(string id); // returns true if an item is in the inventory
+        bool addItem(Item* item);
+        bool removeItem(char id);
+        bool hasItem(char id); // returns true if an item is in the inventory
+
+        std::string printInventory();
 };
