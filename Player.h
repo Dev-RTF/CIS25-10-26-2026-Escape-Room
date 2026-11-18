@@ -25,7 +25,7 @@ class Player {
         int getX();
         int getY();
 
-        std::string printInventory();
+        void printInventory();
 
         // TODO: a way to associate a room with a player
 

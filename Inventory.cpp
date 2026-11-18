@@ -60,6 +60,7 @@ bool Inventory::hasItem(char id) {
         }
         return false;
     }
+    return false; // get rid of the warning
 }
 
 Inventory::~Inventory() {
@@ -69,8 +70,13 @@ Inventory::~Inventory() {
     this->items = nullptr;
 }
 
-std::string Inventory::printInventory() {
+void Inventory::printInventory() {
+    std::cout << std::endl << "Player's inventory: ";
     for (int i = 0; i < count; i++) {
-        std::cout << this->items[i]->getName() << std::endl;
+        std::cout << this->items[i]->getName();
+        if (i != (count - 1)) {
+            std::cout << ", ";
+        }
     }
+    std::cout << "\n\n";
 }

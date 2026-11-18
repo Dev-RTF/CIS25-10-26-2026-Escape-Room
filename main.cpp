@@ -1,9 +1,11 @@
 #include <iostream>
-#include <cstdlib>
-#include <ctime>
 #include "Player.h"
 #include "Room.h"
 #include "Item.h"
+
+// for random walls
+#include <cstdlib>
+#include <ctime>
 
 using namespace std;
 
@@ -29,8 +31,11 @@ int main() {
     Player player;
     Room room(columns, rows, &player);
     
-    Item key("k", "key");
-    room.addItem(&key, 2, 2);
+    Item key('k', "key");
+    room.placeItem(&key, 2, 2);
+
+    Item potion('p', "potion");
+    room.placeItem(&potion, 4, 4);
     
     // char** mapRows; // Pointer to an address that contains characters. "a 2D array". A pointer that holds an array, that array holds pointers too.
     // Player* player; // This is put on the heap, can be argued to be put on the stack.
@@ -42,7 +47,7 @@ int main() {
         // w moves up, a left, s down, and d right. 
         // draw
         room.draw();
-        cout << player->printInventory();
+        player.printInventory();
 
         char input;
         cout << "Please use the wasd keys to move or press q to quit: ";

@@ -3,6 +3,8 @@
 #include "Item.h"
 
 #include <iostream>
+
+// for randomness
 #include <cstdlib>
 
 using namespace std;
@@ -20,6 +22,7 @@ Room::Room(int x, int y, Player* player) {
             if (outerCounter == 0 || outerCounter == (y - 1) || innerCounter == 0 || innerCounter == (x - 1)) {
                 this->map[outerCounter][innerCounter] = '#';    
             }
+            // 1/8 will be a wall
             else if(rand() % 8 == 0 && outerCounter > 1 && outerCounter < (y - 2) && innerCounter > 1 && innerCounter < (x - 2)) {
                 // about one inside space in eight is a wall, but never right next to the outer wall,
                 // so the player can always walk around the edge (and starts on an open space)
@@ -66,7 +69,11 @@ void Room::placeItem(Item* item, int x, int y) {
 }
 
 Item Room::takeItem(int x, int y) {
-    Item newItem = Item(this->map[y][x], Item.getNameFromId(this->map[y][x]));
+    Item newItem = Item(this->map[y][x], Item::getNameFromId(this->map[y][x]));
     this->map[y][x] = ' ';
     return newItem;
+}
+
+char Room::tileAt(int x, int y) {
+    return this->map[y][x];
 }

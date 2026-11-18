@@ -19,5 +19,5 @@ class Inventory {
         bool removeItem(char id);
         bool hasItem(char id); // returns true if an item is in the inventory
 
-        std::string printInventory();
+        void printInventory();
 };

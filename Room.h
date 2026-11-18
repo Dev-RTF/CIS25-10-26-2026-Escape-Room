@@ -28,7 +28,7 @@ class Room {
         Room(int x, int y, Player* player); // allocate the map
         ~Room(); // deallocate the map
         void draw();
-        // char tileAt(int x, int y);
+        char tileAt(int x, int y);
         bool canMove(int x, int y);
         
         void placeItem(Item* item, int x, int y);
