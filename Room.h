@@ -12,7 +12,7 @@
 // The Room can draw itself, with the @ at the player's position.
 
 class Player; // a forward declaration: "There will be a class called player used, I'm defining it later." Player depends on Room type, Room depends on Player type. Forward declarations just lets you use them as long as there aren't other issues.
-
+class Door;
 // TODO: A thing picked up from the map has its letter as its id.
 class Room {
     private:
@@ -21,7 +21,7 @@ class Room {
         int height;
         char** map; // 2D array aka an array of arrays or an array of pointers to other arrays.
         // A char* would be an array of characters. A char** would be an array of pointers to arrays of characters.
-        
+        Door* door;
     public:
 
         // TODO: placeItem leaves a thing on an open space, and takeItem takes the thing at a position off the map and returns its letter, or 0 if nothing is there.
@@ -33,4 +33,8 @@ class Room {
         
         void placeItem(Item* item, int x, int y);
         Item takeItem(int x, int y);
+
+        // part 3
+        void setDoor(Door* door);
+        Door* getDoor() const;
 };

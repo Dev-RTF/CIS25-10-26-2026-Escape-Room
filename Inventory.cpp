@@ -58,9 +58,8 @@ bool Inventory::hasItem(char id) {
         if (this->items[i]->getId() == id) {
             return true;        
         }
-        return false;
     }
-    return false; // get rid of the warning
+    return false;
 }
 
 Inventory::~Inventory() {

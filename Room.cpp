@@ -1,6 +1,7 @@
 #include "Room.h"
 #include "Player.h"
 #include "Item.h"
+#include "Door.h"
 
 #include <iostream>
 
@@ -11,6 +12,7 @@ using namespace std;
 
 Room::Room(int x, int y, Player* player) {
     
+    this->door = nullptr;
     this->player = player;
     this->height = y;
     this->width = x; // Whether there is a this-> or not doesn't really matter. It works either way. Using this-> is clearer, showing that it refers to a class instance variable.
@@ -44,10 +46,11 @@ Room::~Room() {
 }
 
 bool Room::canMove(int x, int y) {
-    if (map[y][x] != '#') {
-        return true;
+    if (map[y][x] == '#' || map[y][x] == '+') {
+        return false;
     }
-    return false;
+    
+    return true;
 }
 
 void Room::draw() {
@@ -69,11 +72,23 @@ void Room::placeItem(Item* item, int x, int y) {
 }
 
 Item Room::takeItem(int x, int y) {
-    Item newItem = Item(this->map[y][x], Item::getNameFromId(this->map[y][x]));
+    Item newItem = Item(this->map[y][x], Item::getNameFromId(this->map[y][x])); // Item newItem(this->map[y][x], Item::getNameFromId(this->map[y][x])); // in class repo
     this->map[y][x] = ' ';
     return newItem;
 }
 
 char Room::tileAt(int x, int y) {
     return this->map[y][x];
+}
+
+void Room::setDoor(Door* door) {
+    this->door = door;
+    this->map[door->getY(this)][door->getX(this)] = '+';
+}
+
+Door* Room::getDoor() const {
+    if (door != nullptr) {
+        return door;
+    }
+    return nullptr;
 }

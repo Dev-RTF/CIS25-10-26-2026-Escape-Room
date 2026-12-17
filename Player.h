@@ -27,6 +27,9 @@ class Player {
 
         void printInventory();
 
+        void placeAt(int x, int y);
+
+        bool hasItem(char id);
         // TODO: a way to associate a room with a player
 
 };

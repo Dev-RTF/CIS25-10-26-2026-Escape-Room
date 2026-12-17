@@ -26,7 +26,7 @@ bool Player::move(char direction, Room* room) {
             this->y -= 1;
 
             // handles getting item into inventory once item is "stepped on"
-            if (room->tileAt(this->x, this->y) != ' ') {
+            if (room->tileAt(this->x, this->y) != ' ') { //&& room->tileAt(this->x, this->y) != '+'
                 this->getItem(room, this->x, this->y);
             }
 
@@ -37,7 +37,7 @@ bool Player::move(char direction, Room* room) {
         if (room->canMove(this->x - 1, this->y)) {
             this->x -= 1;
             
-            if (room->tileAt(this->x, this->y) != ' ') {
+            if (room->tileAt(this->x, this->y) != ' ') { //&& room->tileAt(this->x, this->y) != '+'
                 this->getItem(room, this->x, this->y);
             }
 
@@ -48,7 +48,7 @@ bool Player::move(char direction, Room* room) {
         if (room->canMove(this->x, this->y + 1)) {
             this->y += 1;
             
-            if (room->tileAt(this->x, this->y) != ' ') {
+            if (room->tileAt(this->x, this->y) != ' ') { //&& room->tileAt(this->x, this->y) != '+'
                 this->getItem(room, this->x, this->y);
             }
             
@@ -59,7 +59,7 @@ bool Player::move(char direction, Room* room) {
         if (room->canMove(this->x + 1, this->y)) {
             this->x += 1;
             
-            if (room->tileAt(this->x, this->y) != ' ') {
+            if (room->tileAt(this->x, this->y) != ' ') { //&& room->tileAt(this->x, this->y) != '+'
                 this->getItem(room, this->x, this->y);
             }
 
@@ -81,4 +81,13 @@ int Player::getY() { return this->y; }
 
 void Player::printInventory() {
     return inventory.printInventory();
+}
+
+void Player::placeAt(int x, int y) {
+    this->x = x;
+    this->y = y;
+}
+
+bool Player::hasItem(char id) {
+    return inventory.hasItem(id);
 }
